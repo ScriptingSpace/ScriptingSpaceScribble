@@ -13,7 +13,7 @@ export { getDocument, GlobalWorkerOptions };
 
 // Resolves the pdf.js worker source. The `?url` import is resolved at Vite
 // build time to a hashed asset URL (vite/client's ambient `*?url` module
-// declaration keeps `tsc --noEmit` and `tsconfig.build.json` happy — see
+// declaration keeps `tsc --noEmit` happy — see
 // src/vite-env.d.ts, which carries the `/// <reference types="vite/client" />`
 // triple-slash directive).
 //

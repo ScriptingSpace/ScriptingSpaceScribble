@@ -852,9 +852,9 @@ const DashboardShell = ({
                         double-armed from inside settings. The version comes
                         from the compile-time __APP_VERSION__ constant
                         injected by vite.config.ts `define` (declared
-                        ambient in src/vite-env.d.ts); the lib build
-                        (tsconfig.build.json) never sees the constant since
-                        the footer lives in this app-only dashboard file. */}
+                        ambient in src/vite-env.d.ts); there is no lib build —
+                        this file ships in the published .ts sources, so any
+                        consumer bundling it supplies its own `define`. */}
                     {settingsMode ? (
                         <span data-testid="settings-mode-indicator">
                             {plugins.length} plugin{plugins.length === 1 ? '' : 's'} loaded

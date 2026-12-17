@@ -239,12 +239,13 @@ If syntax highlighting per language is needed later, add the matching
 ## Testing
 
 Tests live next to their sources (`*.test.tsx` / `*.test.ts`), run with Vitest +
-jsdom + React Testing Library:
+happy-dom + React Testing Library:
 
 - `src/functions/pluginRegistry.test.ts` — registry order, idempotent re-register, removal
 - `src/functions/fileStore.test.tsx` — `readTextFile` results (name + verbatim content), file session open/close through the provider
 - `src/features/textReader/TextReaderFeature.test.tsx` — drop simulation (`fireEvent.drop` + `File`), editor opens with content, controlled-edit loop via the shared store, close/reopen, plugin registration
 - `src/dashboards/ScribbleDashboard.test.tsx` — header, one panel per plugin, **global drop anywhere on the root**, drop overlay show/hide, plugin component rendered inside its panel
 
-CodeMirror needs DOM APIs jsdom lacks (`ResizeObserver`, layout rects) —
-`vitest.setup.ts` polyfills them, so the real editor mounts in tests.
+CodeMirror needs DOM APIs the test environment does not fully implement
+(`ResizeObserver`, layout rects) — `vitest.setup.ts` polyfills them, so the real
+editor mounts in tests.
